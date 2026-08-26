@@ -1,0 +1,30 @@
+[
+  {"id": "1", "name": "AirBuds Pro 2", "brand": "Boat", "category": "Electronics - Earbuds", "price": 2499, "purpose_tags": ["personal-use", "gaming", "travel-outdoor"], "description": "Wireless earbuds with ANC and 40-hour battery life.", "rating": 4.3, "image_url": ""},
+  {"id": "2", "name": "SoundWave X1", "brand": "JBL", "category": "Electronics - Earbuds", "price": 3999, "purpose_tags": ["personal-use", "travel-outdoor", "gaming"], "description": "Deep bass wireless earbuds with fast charging.", "rating": 4.5, "image_url": ""},
+  {"id": "3", "name": "EchoFit Lite", "brand": "Noise", "category": "Electronics - Earbuds", "price": 1499, "purpose_tags": ["personal-use", "health-fitness"], "description": "Budget sport earbuds, sweat resistant.", "rating": 3.9, "image_url": ""},
+
+  {"id": "4", "name": "SteelGuard Main Door", "brand": "Godrej", "category": "Doors & Building", "price": 18500, "purpose_tags": ["renovation-construction", "safety-security", "home-living"], "description": "16-gauge steel security door with multi-point locking.", "rating": 4.4, "image_url": ""},
+  {"id": "5", "name": "OakLine Wooden Door", "brand": "Century Ply", "category": "Doors & Building", "price": 14000, "purpose_tags": ["home-living", "renovation-construction"], "description": "Solid engineered wood entry door, termite resistant.", "rating": 4.1, "image_url": ""},
+  {"id": "6", "name": "UrbanGate Composite Door", "brand": "Fenesta", "category": "Doors & Building", "price": 22000, "purpose_tags": ["safety-security", "renovation-construction", "business-commercial"], "description": "Weatherproof composite door for commercial entrances.", "rating": 4.6, "image_url": ""},
+
+  {"id": "7", "name": "FlexBook 14", "brand": "Acer", "category": "Electronics - Laptop", "price": 42000, "purpose_tags": ["work-professional", "study-education"], "description": "14-inch thin laptop, 16GB RAM, ideal for office work.", "rating": 4.2, "image_url": ""},
+  {"id": "8", "name": "GameForge G5", "brand": "ASUS", "category": "Electronics - Laptop", "price": 78000, "purpose_tags": ["gaming", "creative-content"], "description": "RTX-powered gaming laptop with 144Hz display.", "rating": 4.5, "image_url": ""},
+  {"id": "9", "name": "StudyMate Air", "brand": "HP", "category": "Electronics - Laptop", "price": 35000, "purpose_tags": ["study-education", "personal-use"], "description": "Lightweight laptop built for students, long battery life.", "rating": 4.0, "image_url": ""},
+
+  {"id": "10", "name": "ErgoFlex Office Chair", "brand": "Featherlite", "category": "Furniture - Chair", "price": 8500, "purpose_tags": ["work-professional", "home-living"], "description": "Mesh-back ergonomic chair with lumbar support.", "rating": 4.3, "image_url": ""},
+  {"id": "11", "name": "ComfortCore Recliner", "brand": "Urban Ladder", "category": "Furniture - Chair", "price": 15500, "purpose_tags": ["home-living", "personal-use"], "description": "Fabric recliner for living rooms.", "rating": 4.2, "image_url": ""},
+
+  {"id": "12", "name": "RunLite Pro", "brand": "Puma", "category": "Footwear - Running", "price": 3200, "purpose_tags": ["health-fitness", "personal-use"], "description": "Lightweight running shoes with cushioned sole.", "rating": 4.4, "image_url": ""},
+  {"id": "13", "name": "TrailBlaze GTX", "brand": "Decathlon", "category": "Footwear - Running", "price": 2100, "purpose_tags": ["health-fitness", "travel-outdoor"], "description": "Trail running shoes, water resistant.", "rating": 4.1, "image_url": ""},
+
+  {"id": "14", "name": "CoolBreeze 1.5T", "brand": "Voltas", "category": "Appliances - AC", "price": 34000, "purpose_tags": ["home-living", "business-commercial"], "description": "Inverter split AC, 5-star energy rating.", "rating": 4.3, "image_url": ""},
+  {"id": "15", "name": "FrostKing Deluxe", "brand": "LG", "category": "Appliances - Refrigerator", "price": 28000, "purpose_tags": ["home-living"], "description": "260L double door refrigerator with convertible freezer.", "rating": 4.5, "image_url": ""},
+
+  {"id": "16", "name": "SafeVault Smart Lock", "brand": "Godrej", "category": "Smart Home - Security", "price": 9500, "purpose_tags": ["safety-security", "home-living"], "description": "Fingerprint + app-controlled smart door lock.", "rating": 4.2, "image_url": ""},
+  {"id": "17", "name": "EyeWatch Cam 360", "brand": "Xiaomi", "category": "Smart Home - Security", "price": 2200, "purpose_tags": ["safety-security"], "description": "360-degree WiFi home security camera.", "rating": 4.0, "image_url": ""},
+
+  {"id": "18", "name": "PixelSnap X", "brand": "Redmi", "category": "Electronics - Mobile", "price": 16000, "purpose_tags": ["personal-use", "creative-content"], "description": "Mid-range smartphone with a strong camera setup.", "rating": 4.2, "image_url": ""},
+  {"id": "19", "name": "ProShot 5G", "brand": "Samsung", "category": "Electronics - Mobile", "price": 32000, "purpose_tags": ["creative-content", "work-professional"], "description": "5G smartphone with pro-grade camera modes.", "rating": 4.4, "image_url": ""},
+
+  {"id": "20", "name": "GiftBox Curated Mug Set", "brand": "Chumbak", "category": "Gifting - Home Decor", "price": 900, "purpose_tags": ["gift"], "description": "Set of hand-painted ceramic mugs, gift-packaged.", "rating": 4.1, "image_url": ""}
+]

@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#070b1a">
+    <title>AI Analysis — Before You Buy AI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="result-page">
+
+<div class="ambient ambient-one"></div>
+<div class="ambient ambient-two"></div>
+<div class="grid-overlay"></div>
+
+<header class="nav">
+    <a class="brand" href="/">
+        <span class="brand-mark"><span></span><span></span><span></span></span>
+        <span>Before<span class="brand-accent">You</span>Buy <b>AI</b></span>
+    </a>
+    <a href="/" class="back-link">← New scan</a>
+</header>
+
+<main class="results-wrap">
+    <div class="result-intro reveal">
+        <div class="eyebrow"><span>✦</span> ANALYSIS COMPLETE</div>
+        <h1>Your purchase <span class="gradient-text">intelligence.</span></h1>
+        <p>We analyzed the product against your budget, condition, and intended use.</p>
+    </div>
+
+    <section class="results-grid">
+        <div class="product-card glass reveal delay-1">
+            <div class="image-frame">
+                <div class="scan-line"></div>
+                {% if image %}
+                <img src="/uploads/{{ image }}" alt="{{ product.name }}">
+                {% else %}
+                <div class="no-image">No photo provided</div>
+                {% endif %}
+                <span class="confidence-badge">{{ product.confidence }}% confidence</span>
+            </div>
+            <div class="product-info">
+                <span class="category-tag">{{ product.category }}</span>
+                <h2>{{ product.name }}</h2>
+                <p class="brand-name">{{ product.brand }}</p>
+                <div class="price">₹{{ "{:,}".format(product.price) }}</div>
+
+                {% if product.ai_caption %}
+                <div class="ai-note">
+                    <span class="card-kicker">VISION SAW</span>
+                    <p>“{{ product.ai_caption }}”</p>
+                    {% if product.ai_tags %}
+                    <div class="tag-row">
+                        {% for tag in product.ai_tags %}
+                        <span class="tag-chip">{{ tag }}</span>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+                </div>
+                {% endif %}
+
+                {% if requirements.query %}
+                <div class="ai-note">
+                    <span class="card-kicker">LANGUAGE UNDERSTOOD</span>
+                    <p>“{{ requirements.query }}”</p>
+                    {% if requirements.key_phrases %}
+                    <div class="tag-row">
+                        {% for phrase in requirements.key_phrases %}
+                        <span class="tag-chip">{{ phrase }}</span>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+                </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="decision-card glass reveal delay-2">
+            <div class="decision-top">
+                <span class="card-kicker">AI VERDICT</span>
+                <div class="decision-chip {{ result.decision|lower }}">
+                    <span></span>{{ result.decision }}
+                </div>
+            </div>
+
+            <h2 class="verdict-headline">{{ result.headline }}</h2>
+
+            <button class="listen-button" id="listenButton" type="button" data-text="{{ verdict_speech_text }}">
+                <span id="listenIcon">♪</span>
+                <span id="listenLabel">Listen to verdict</span>
+            </button>
+
+            <div class="score-area">
+                <div class="score-ring" style="--score: {{ result.score }};">
+                    <div>
+                        <strong>{{ result.score }}</strong>
+                        <span>/ 100</span>
+                    </div>
+                </div>
+                <div class="score-copy">
+                    <h3>Purchase score</h3>
+                    <p>
+                        {% if result.score >= 80 %}
+                        Strong match. This product aligns well with your current needs.
+                        {% elif result.score >= 60 %}
+                        Decent match. Consider the trade-offs before buying.
+                        {% else %}
+                        Weak match. Your budget or purpose suggests looking for another option.
+                        {% endif %}
+                    </p>
+                </div>
+            </div>
+
+            <div class="reason-list">
+                <span class="card-kicker">WHY THIS SCORE?</span>
+                {% for reason in result.reasons %}
+                <div class="reason">
+                    <span class="reason-icon">✓</span>
+                    <span>{{ reason }}</span>
+                </div>
+                {% endfor %}
+                {% if not result.reasons %}
+                <div class="reason"><span class="reason-icon">•</span><span>No additional factors were triggered.</span></div>
+                {% endif %}
+            </div>
+
+            <div class="summary-bar">
+                <span>Your budget</span>
+                <strong>{% if requirements.budget %}₹{{ "{:,}".format(requirements.budget) }}{% else %}Not specified{% endif %}</strong>
+                <span>Purpose</span>
+                <strong>{{ requirements.purpose|replace("-", " ")|title if requirements.purpose else "Not specified" }}</strong>
+                <span>Condition</span>
+                <strong>{{ requirements.condition|replace("-", " ")|title if requirements.condition else "Not specified" }}</strong>
+            </div>
+        </div>
+    </section>
+
+    {% if alternatives %}
+    <section class="alternatives-section reveal delay-3">
+        <div class="alternatives-header">
+            <div>
+                <span class="card-kicker">
+                    {% if alternatives_source == "catalog" %}FROM YOUR AZURE SEARCH CATALOG{% else %}LIVE WEB RESULTS{% endif %}
+                </span>
+                <h3>You might also consider</h3>
+            </div>
+        </div>
+        <div class="alternatives-grid">
+            {% for alt in alternatives %}
+            <div class="alt-card glass">
+                <span class="category-tag">{{ alt.category or "Related" }}</span>
+                <h4>{{ alt.name }}</h4>
+                {% if alt.brand %}<p class="brand-name">{{ alt.brand }}</p>{% endif %}
+                {% if alt.price %}<div class="alt-price">₹{{ "{:,}".format(alt.price|int) }}</div>{% endif %}
+                {% if alt.rating %}<div class="alt-rating">★ {{ alt.rating }}</div>{% endif %}
+                {% if alt.description %}<p class="alt-desc">{{ alt.description }}</p>{% endif %}
+                {% if alt.url %}<a class="alt-link" href="{{ alt.url }}" target="_blank" rel="noopener">View online ↗</a>{% endif %}
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+    {% endif %}
+
+    <div class="result-actions reveal delay-3">
+        <a class="scan-button secondary" href="/">
+            <span class="button-text">Analyze another product</span>
+            <span class="button-arrow">↗</span>
+        </a>
+    </div>
+</main>
+
+<script>
+document.addEventListener("mousemove", e => {
+    document.documentElement.style.setProperty("--mx", `${e.clientX}px`);
+    document.documentElement.style.setProperty("--my", `${e.clientY}px`);
+});
+
+// ---- PILLAR: Speech (voice out) — reads the verdict aloud ----
+const listenButton = document.getElementById("listenButton");
+const listenLabel = document.getElementById("listenLabel");
+let currentAudio = null;
+
+listenButton.addEventListener("click", async () => {
+    if (currentAudio && !currentAudio.paused) {
+        currentAudio.pause();
+        listenLabel.textContent = "Listen to verdict";
+        return;
+    }
+    listenLabel.textContent = "Loading audio…";
+    try {
+        const res = await fetch("/text-to-speech", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ text: listenButton.dataset.text })
+        });
+        if (!res.ok) {
+            listenLabel.textContent = "Speech unavailable";
+            setTimeout(() => (listenLabel.textContent = "Listen to verdict"), 2000);
+            return;
+        }
+        const blob = await res.blob();
+        currentAudio = new Audio(URL.createObjectURL(blob));
+        currentAudio.play();
+        listenLabel.textContent = "Playing… click to stop";
+        currentAudio.onended = () => (listenLabel.textContent = "Listen to verdict");
+    } catch (err) {
+        listenLabel.textContent = "Speech unavailable";
+        setTimeout(() => (listenLabel.textContent = "Listen to verdict"), 2000);
+    }
+});
+</script>
+</body>
+</html>

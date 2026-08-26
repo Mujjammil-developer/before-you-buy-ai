@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#070b1a">
+    <title>Before You Buy AI — Intelligent Product Advisor</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="home-page">
+
+<div class="ambient ambient-one"></div>
+<div class="ambient ambient-two"></div>
+<div class="grid-overlay"></div>
+
+<header class="nav">
+    <a class="brand" href="/">
+        <span class="brand-mark"><span></span><span></span><span></span></span>
+        <span>Before<span class="brand-accent">You</span>Buy <b>AI</b></span>
+    </a>
+     <div class="nav-pill"><span class="status-dot"></span> VISION · LANGUAGE · SPEECH · SEARCH · DECISION ~MUJJAMMIL </div>
+
+
+</header>
+
+<main class="hero">
+    <section class="hero-copy">
+        <div class="eyebrow reveal"><span>✦</span> YOUR SMARTER BUYING LAYER</div>
+
+        <h1 class="reveal delay-1">
+            Don't just <span class="gradient-text">buy.</span><br>
+            <span class="outline-text">know</span> what you're buying.
+        </h1>
+
+        <p class="hero-sub reveal delay-2">
+            Speak or type what you need, add a photo if you like — five AI
+            pillars work together to tell you whether to buy it, before you
+            spend a rupee.
+        </p>
+
+        <div class="mini-stats reveal delay-3">
+            <div><strong>01</strong><span>Describe</span></div>
+            <i></i>
+            <div><strong>02</strong><span>Analyze</span></div>
+            <i></i>
+            <div><strong>03</strong><span>Decide</span></div>
+        </div>
+    </section>
+
+    <section class="scan-card glass reveal delay-2">
+        <div class="card-shine"></div>
+        <div class="card-header">
+            <div>
+                <span class="card-kicker">PRODUCT SCANNER</span>
+                <h2>Make your next purchase smarter.</h2>
+            </div>
+            <div class="orb">✦</div>
+        </div>
+
+        <form action="/analyze" method="POST" enctype="multipart/form-data" id="scanForm">
+            <label class="dropzone" id="dropzone" for="imageInput">
+                <input type="file" id="imageInput" name="image" accept=".jpg,.jpeg,.png,.webp">
+                <div class="upload-icon" id="uploadIcon">
+                    <span>↑</span>
+                </div>
+                <div class="upload-copy">
+                    <strong id="uploadTitle">Drop a product photo here (optional)</strong>
+                    <span id="uploadHint">or click to browse • JPG, PNG, WEBP</span>
+                </div>
+                <img id="preview" class="preview" alt="Product preview">
+            </label>
+
+            <label class="field field-wide query-field">
+                <span>WHAT DO YOU NEED? (SPEAK OR TYPE)</span>
+                <div class="query-wrap">
+                    <textarea name="query" id="queryInput" rows="2" placeholder="e.g. A laptop under 50k for college and light gaming"></textarea>
+                    <button type="button" class="mic-button" id="micButton" title="Speak instead of typing">
+                        <span id="micIcon">●</span>
+                    </button>
+                </div>
+                <span class="query-hint" id="queryHint">This fills in budget &amp; purpose below automatically — you can still override them.</span>
+            </label>
+
+            <div class="form-grid">
+                <label class="field">
+                    <span>PRODUCT NAME</span>
+                    <div class="input-wrap">
+                        <span>✦</span>
+                        <input type="text" name="product_name" placeholder="e.g. Wireless earbuds, Steel main door, Running shoes" required>
+                    </div>
+                </label>
+
+                <label class="field">
+                    <span>BRAND (OPTIONAL)</span>
+                    <div class="input-wrap">
+                        <span>◈</span>
+                        <input type="text" name="brand" placeholder="e.g. Samsung, Godrej, Nike">
+                    </div>
+                </label>
+
+                <label class="field">
+                    <span>CATEGORY (OPTIONAL)</span>
+                    <div class="input-wrap">
+                        <span>◉</span>
+                        <input type="text" name="category" placeholder="e.g. Electronics, Furniture, Doors, Apparel">
+                    </div>
+                </label>
+
+                <label class="field">
+                    <span>PRODUCT PRICE</span>
+                    <div class="input-wrap">
+                        <span>₹</span>
+                        <input type="number" name="price" min="0" placeholder="e.g. 25,000" required>
+                    </div>
+                </label>
+
+                <label class="field">
+                    <span>YOUR BUDGET (OPTIONAL — AUTO-FILLED ABOVE)</span>
+                    <div class="input-wrap">
+                        <span>₹</span>
+                        <input type="number" name="budget" min="0" placeholder="e.g. 20,000">
+                    </div>
+                </label>
+
+                <label class="field">
+                    <span>CONDITION</span>
+                    <div class="select-wrap">
+                        <select name="condition">
+                            <option value="new" selected>New</option>
+                            <option value="refurbished">Refurbished</option>
+                            <option value="used-good">Used — Good condition</option>
+                            <option value="used-fair">Used — Fair condition</option>
+                        </select>
+                        <span>⌄</span>
+                    </div>
+                </label>
+
+                <label class="field field-wide">
+                    <span>PRIMARY PURPOSE (OPTIONAL — AUTO-FILLED ABOVE)</span>
+                    <div class="select-wrap">
+                        <select name="purpose">
+                            <option value="" selected>Let my description decide</option>
+                            <option value="personal-use">Personal / Everyday Use</option>
+                            <option value="work-professional">Work / Professional Use</option>
+                            <option value="business-commercial">Business / Commercial Use</option>
+                            <option value="home-living">Home & Living</option>
+                            <option value="renovation-construction">Renovation / Construction</option>
+                            <option value="safety-security">Safety / Security</option>
+                            <option value="study-education">Study / Education</option>
+                            <option value="health-fitness">Health & Fitness</option>
+                            <option value="gaming">Gaming</option>
+                            <option value="creative-content">Creative / Content Creation</option>
+                            <option value="hobby-recreational">Hobby / Recreational</option>
+                            <option value="travel-outdoor">Travel / Outdoor</option>
+                            <option value="investment-resale">Investment / Resale</option>
+                            <option value="gift">Gift</option>
+                        </select>
+                        <span>⌄</span>
+                    </div>
+                </label>
+            </div>
+
+            <button class="scan-button" type="submit" id="scanButton">
+                <span class="button-glow"></span>
+                <span class="button-text">Analyze My Product</span>
+                <span class="button-arrow">↗</span>
+            </button>
+
+            <div class="privacy-note"><span>◉</span> Every AI pillar is optional — the app still works fully with none of them configured.</div>
+        </form>
+    </section>
+</main>
+
+<section class="feature-strip">
+    <div><span>◈</span><strong>Vision</strong><small>Reads your product photo</small></div>
+    <div><span>◉</span><strong>Language</strong><small>Understands what you typed or said</small></div>
+    <div><span>✦</span><strong>Speech</strong><small>Talk to it, hear the verdict</small></div>
+</section>
+<section class="feature-strip">
+    <div><span>◈</span><strong>Search</strong><small>Finds real alternatives</small></div>
+    <div><span>◉</span><strong>Decision</strong><small>Scores and gives a verdict</small></div>
+    <div><span>✦</span><strong>Together</strong><small>One pipeline, five pillars</small></div>
+</section>
+
+<div class="loader" id="loader">
+    <div class="loader-ring"></div>
+    <p>Running product intelligence<span>.</span><span>.</span><span>.</span></p>
+</div>
+
+<script>
+const input = document.getElementById("imageInput");
+const dropzone = document.getElementById("dropzone");
+const preview = document.getElementById("preview");
+const title = document.getElementById("uploadTitle");
+const hint = document.getElementById("uploadHint");
+const icon = document.getElementById("uploadIcon");
+const form = document.getElementById("scanForm");
+const loader = document.getElementById("loader");
+
+function showFile(file) {
+    if (!file) return;
+    title.textContent = file.name;
+    hint.textContent = `${(file.size / 1024 / 1024).toFixed(2)} MB • Ready to analyze`;
+    icon.style.display = "none";
+    preview.src = URL.createObjectURL(file);
+    preview.classList.add("visible");
+    dropzone.classList.add("has-file");
+}
+
+input.addEventListener("change", e => showFile(e.target.files[0]));
+
+["dragenter", "dragover"].forEach(evt => {
+    dropzone.addEventListener(evt, e => {
+        e.preventDefault();
+        dropzone.classList.add("dragging");
+    });
+});
+["dragleave", "drop"].forEach(evt => {
+    dropzone.addEventListener(evt, e => {
+        e.preventDefault();
+        dropzone.classList.remove("dragging");
+    });
+});
+dropzone.addEventListener("drop", e => {
+    const file = e.dataTransfer.files[0];
+    if (file) {
+        input.files = e.dataTransfer.files;
+        showFile(file);
+    }
+});
+
+form.addEventListener("submit", () => loader.classList.add("active"));
+
+document.addEventListener("mousemove", e => {
+    document.documentElement.style.setProperty("--mx", `${e.clientX}px`);
+    document.documentElement.style.setProperty("--my", `${e.clientY}px`);
+});
+
+// ---- PILLAR: Speech (voice in) — mic button records and transcribes ----
+const micButton = document.getElementById("micButton");
+const queryInput = document.getElementById("queryInput");
+const queryHint = document.getElementById("queryHint");
+let mediaRecorder, audioChunks = [], recording = false;
+
+async function startRecording() {
+    try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        audioChunks = [];
+        mediaRecorder = new MediaRecorder(stream);
+        mediaRecorder.ondataavailable = e => audioChunks.push(e.data);
+        mediaRecorder.onstop = sendRecording;
+        mediaRecorder.start();
+        recording = true;
+        micButton.classList.add("recording");
+        queryHint.textContent = "Listening… click again to stop.";
+    } catch (err) {
+        queryHint.textContent = "Microphone access unavailable — you can still type.";
+    }
+}
+
+function stopRecording() {
+    if (mediaRecorder && recording) {
+        mediaRecorder.stop();
+        mediaRecorder.stream.getTracks().forEach(t => t.stop());
+        recording = false;
+        micButton.classList.remove("recording");
+        queryHint.textContent = "Transcribing…";
+    }
+}
+
+async function sendRecording() {
+    const blob = new Blob(audioChunks, { type: "audio/webm" });
+    const formData = new FormData();
+    formData.append("audio", blob, "query.webm");
+    try {
+        const res = await fetch("/speech-to-text", { method: "POST", body: formData });
+        const data = await res.json();
+        if (data.transcript) {
+            queryInput.value = data.transcript;
+            queryHint.textContent = "Got it — you can still edit this before analyzing.";
+        } else {
+            queryHint.textContent = data.error || "Couldn't transcribe that — try typing instead.";
+        }
+    } catch (err) {
+        queryHint.textContent = "Speech-to-text request failed — try typing instead.";
+    }
+}
+
+micButton.addEventListener("click", () => {
+    if (recording) stopRecording();
+    else startRecording();
+});
+</script>
+</body>
+</html>
